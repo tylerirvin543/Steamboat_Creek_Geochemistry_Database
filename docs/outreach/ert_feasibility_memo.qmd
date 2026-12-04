@@ -1,0 +1,122 @@
+---
+title: "Electrical resistivity imaging of the Lower Sinter Terrace: feasibility and rationale"
+subtitle: "Steamboat Hills, Nevada -- notes for Dr. Chris Kratt (UNR)"
+date: today
+format:
+  pdf:
+    toc: false
+    number-sections: false
+    geometry: margin=1in
+---
+
+```{r setup}
+#| echo: false
+#| message: false
+#| warning: false
+if (basename(getwd()) == "outreach") {
+  root <- normalizePath(file.path(getwd(), "..", ".."))
+} else {
+  root <- normalizePath(getwd())
+}
+knitr::opts_knit$set(root.dir = root)
+setwd(root)
+library(knitr)
+inv <- read.csv("data/derived/ert_feasibility/historic_resistivity_inventory.csv", stringsAsFactors = FALSE)
+lines_tab <- read.csv("data/derived/ert_feasibility/ert_candidate_lines.csv", stringsAsFactors = FALSE)
+```
+
+## Summary
+
+The Lower Sinter Terrace had a few resistivity traverses in the 1950s and 1960s (White and others, 1964; White, 1968), and has had nothing at that scale since. Later electrical surveys (airborne and telluric work in the 1970s, a 2021 magnetotelluric survey by Ormat) either cover the reservoir at hundreds of metres or more, or do not appear to cover the terrace. The terrace itself, a few hundred metres across, has reactivated since 2022 and produced an eruption from an old shallow well in June 2025. A modern line with 4-5 m electrode spacing would be the first shallow image of that area, could be compared directly with White's values along the same traverse, and could be repeated. This memo lists what the existing record shows, what ERT could and could not answer, and a first set of candidate lines. I would like your advice on the design, and on whether this is a project you would want to be part of.
+
+## What already exists
+
+```{r inv-table}
+#| echo: false
+#| results: asis
+sub <- inv[, c("source", "survey_type", "area", "value")]
+names(sub) <- c("Source", "Method", "Area", "Result (values read from plots are approximate)")
+sub$Source <- sub("\\(.*$", "", sub$Source)
+print(kable(sub, format = "latex", booktabs = TRUE, longtable = TRUE,
+            col.names = names(sub), linesep = "") |>
+  kableExtra::kable_styling(font_size = 7, latex_options = c("repeat_header")) |>
+  kableExtra::column_spec(1, width = "3cm") |>
+  kableExtra::column_spec(2, width = "3cm") |>
+  kableExtra::column_spec(3, width = "2.5cm") |>
+  kableExtra::column_spec(4, width = "6.5cm"))
+```
+
+The full inventory, with the interpretation, location status and notes for each entry, is in `data/derived/ert_feasibility/historic_resistivity_inventory.csv`.
+
+Four points from this record matter for the design.
+
+1. **White's traverses are the only shallow data on the terrace.** Traverse 19 crosses GS-1, the hottest hole on the Low Terrace (158 C at 193 ft). Its resistivity falls to about 500 to 1,000 ohm-cm at the hole and is several thousand ohm-cm on both sides, so the conductive axis is narrow. Traverse 5 reaches about 1,300 to 1,500 ohm-cm near South Steamboat well, and White (1968) says the minimum rises from about 600 ohm-cm at GS-1 to about 1,300 ohm-cm there along an axis that strikes southwest. White used this to place the limit of the thermal system. The spreads were 100 and 200 ft, so depth control was about 100 to 200 ft, and the graphs are hand-plotted. I read the values above from Plate 4 by eye; they are approximate.
+2. **Sinter hides fluid.** White (1964) found that thick, low-porosity sinter raised resistivity even where water was hot and shallow (GS-4 compared with GS-3), and chalcedonic sinter on the High Terrace reached about 100,000 ohm-cm. A resistive sinter cap is a problem for imaging what lies below it, and is also a reason a modern, denser array could add value.
+3. **The 2021 Ormat MT survey is on a different scale.** Feucht and others (2023) used 25 sites, mostly along one 3.5 km line trending N55E, with 100 m dipoles, over Upper and Middle Steamboat and the crest of the hills to the southwest. The text I have read describes no stations over the Lower Sinter Terrace, and MT with that spacing cannot resolve the top tens of metres. They interpret a very low resistivity (below 2 ohm-m) zone at Middle Steamboat as acid-sulfate and argillic alteration, and a resistive, unaltered granodiorite at Upper Steamboat. Whether a shallow slice of their 3-D model near the terrace exists is a question for Ormat.
+4. **The older regional electrical work is coarse.** The 1970s telluric, AMT and airborne EM results (as summarized by Sorey and Colvard, 1992) show a north-northeast conductive trough west of the Main Terrace as low as 2 ohm-m, truncated south of the production wellfield. The Washoe County helicopter EM used 610 m line spacing (Skalbeck, 2001). Neither can resolve the terrace. Huebner and others (2007) found a 2.6 to 7.8 ohm-m layer at 8 to 18 m depth under the Redfield Campus that they could not assign to either clay or hot saline water on resistivity alone; that ambiguity applies here too.
+
+## What has changed on the terrace
+
+Natural spring flow on the terrace was absent from about 1987 until 2022. Since then the record includes steaming ground and returning water along fractures (2022-2024), discrete seeps and vents (2024), an eruption from an abandoned shallow pipe in June 2025 (Lindsey and others, 2026), and new features I saw in August and September 2026. Our own work has mapped 53 fissures and 9 faults (dipping east at 50 degrees or more, from White, 1964), a drone thermal map of the surface at 30 C or warmer (about 480 square metres, in 67 polygons), gas and water chemistry at the fissure, and a chemical mixing model along the flow path. None of that tells us what lies in the top 50 m beneath those surface features.
+
+## What ERT could and could not answer
+
+| Question | Likely outcome | Comment |
+|:--------------------------------|:-----------|:-----------------------------------------------|
+| Resolve active boiling zones | Partly | Steam and dry sinter are both resistive; boiling would need to be inferred from geometry and temperature data, not from resistivity alone |
+| Identify conduits feeding reactivated features | Yes, if conduits are conductive | A conductive column under the fissure zone and the capped pipe is a testable prediction |
+| Compare with White's maps | Yes for traverses 19, 23, 5 | Needs White's plates georeferenced; his values are in ohm-cm at 100 and 200 ft spacing, so compare shapes and depth, not exact values |
+| Have conductive and resistive zones shifted over 60 years | Partly | Same line and similar spacing needed; White's data are sparse and hand-plotted, so only large shifts are detectable |
+| Detect fracture-controlled flow | Partly | Lines perpendicular to mapped faults and fissures can show linear conductive zones; fractures narrower than the electrode spacing will not resolve |
+| Link anomalies to the 2025 drone thermal data | Yes | Thermal map is georeferenced; overlay is straightforward |
+| Separate hot saline water, steam, clay alteration and fresh terrace deposits | Not by itself | Clay and hot saline water are both conductive; add temperature logs, well logs, and chemistry |
+| Repeat surveys as monitoring | Yes | This is probably the strongest long-term argument; a baseline now allows later change detection |
+
+## Candidate lines
+
+```{r lines-table}
+#| echo: false
+#| results: asis
+tb <- lines_tab[, c("line_id", "purpose", "bearing_deg", "length_m", "spacing_m", "electrodes", "approx_depth_m", "priority")]
+names(tb) <- c("Line", "Purpose", "Bearing", "Length (m)", "Spacing (m)", "Electrodes", "Depth (m)", "Priority")
+print(kable(tb, format = "latex", booktabs = TRUE, longtable = FALSE, linesep = "") |>
+  kableExtra::kable_styling(font_size = 8) |>
+  kableExtra::column_spec(2, width = "6.5cm"))
+```
+
+Depth is the usual rule of thumb of about one fifth of line length. Bearings and lengths are placeholders. Line A is oriented east-west only because I have not yet georeferenced White's Plate 3, which gives the real traverse azimuth. Lines B and E use the bearing of the nearest mapped fault.
+
+```{r map}
+#| echo: false
+#| results: asis
+p <- normalizePath(file.path(root, "output", "figures", "ert_feasibility", "ert_candidate_lines_map.png"), winslash = "/")
+if (file.exists(p)) cat(sprintf("![Candidate ERT lines (green) over mapped faults (dashed), fissures and the 30 C thermal polygons (orange). Plotted wells are from our database.](%s){width=70%%}\n", p))
+```
+
+## Practical concerns
+
+- **Access.** County parcel records suggest much of the terrace is owned by Leslie Land Company, LLC. I have not confirmed this beyond the county mapping system and Nevada business records, and I have not read the deeds. Permission would be needed from the owner and managers before any electrodes go in.
+- **Mineral and geothermal rights.** I do not know whether these are severed from the surface or leased to Ormat. I will read the recorded deeds (Washoe County Recorder 4859545 and 4859546, 2018) and ask the owner directly. This affects whom to ask for access, not whether the science is useful.
+- **Noise and hazards.** Pipelines, the resort tanks, buried and surface metal, and the capped steel pipe will affect measurements near them. Hot ground and acidic steam make electrode placement at some points unsafe; spacing may need to skip those points.
+- **Terrain.** We have a 1 m elevation model for the area, so topography can be included in the inversion.
+- **Date match.** Our thermal map is from 2025. If lines are run within a year or two, the surface layer is still a useful comparison.
+
+## Questions for you
+
+1. Is 4 to 5 m spacing realistic for a 300 to 400 m line on this terrain with your equipment, and what depth of reliable imaging would you expect through a resistive sinter cap?
+2. Would you add a second array type (for example dipole-dipole as well as Wenner or Schlumberger) to reduce the sinter cap problem?
+3. Is it worth adding self-potential or another method on the same lines, given that White found self-potential of little use here?
+4. How would you separate hot saline water from clay alteration with the data we can get? Would temperature logs in nearby holes, or a few shallow probes, be enough?
+5. Which of lines A to E would you do first if only two days were available?
+6. Would you be interested in co-supervising or collaborating on this as part of a thesis chapter, or as a separate small project?
+
+## Next steps on my side
+
+- Georeference White's Plates 3 and 4 so his traverses and values can be plotted on the same map as the new lines.
+- Ask Ormat whether a shallow slice or any station list from the 2021 MT survey can be shared.
+- Read the 2018 deeds, and ask the owner about access and about geothermal rights.
+- Add Lynne and others (2008) on sinter structure and alteration to the literature, since sinter and alteration contrasts will control resistivity.
+
+## Sources
+
+Feucht, D., Gates, C., Selwood, R., Churchill, M., and Zuza, R., 2023, Magnetotelluric data acquisition in a high-noise environment: results from the Steamboat Hills geothermal complex, Nevada: Geothermal Resources Council Transactions, v. 47. Huebner, L., and others, 2007, geophysical study on the UNR Redfield Campus. Lindsey, C., and others, 2026, geyser-like eruption and renewed hydrothermal activity at Steamboat. Skalbeck, J. D., 2001, geologic modeling of the Steamboat Hills. Sorey, M. L., and Colvard, E. M., 1992, USGS Administrative Report. White, D. E., 1968, Hydrology, activity, and heat flow of the Steamboat Springs thermal system: USGS Professional Paper 458-C. White, D. E., Thompson, G. A., and Sandberg, C. H., 1964, Rocks, structure, and geologic history of Steamboat Springs thermal area: USGS Professional Paper 458-B.

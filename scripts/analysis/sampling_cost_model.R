@@ -46,7 +46,7 @@ routine_months <- 10
 
 # Cost of one design. `visits` = routine visits to SBRR + SBGG; extra_* = add-on sites.
 design_cost <- function(visits, iso_samples, scenario = "central", months = routine_months,
-                        window_days = 7, storm_events = 2, sites = 2,
+                        window_days = 7, storm_events = getOption("steamboat.storm_events", 2), sites = 2,
                         extra_sites = 0, extra_visits = 0, extra_iso = 0, qa_frac = getOption("steamboat.qa_frac", 0.10)) {
   u <- unit_costs(); sc <- cost_scenarios[[scenario]]
   chem <- visits * sites + window_days * sites + storm_events * sites + extra_sites * extra_visits
@@ -101,4 +101,23 @@ phase_split <- function(windows = c(7, 14, 28)) {
       phase2_samples = p2[[n]]$chem_samples, phase2_cost = p2[[n]]$total,
       combined = p1$total + p2[[n]]$total, stringsAsFactors = FALSE)))
   }))
+}
+
+# Storm-capture add-on: events x per_event samples per station, isotopes on every storm sample.
+storm_addon <- function(events = 3, per_event = 6, sites = 2) {
+  u <- unit_costs(); n <- events * per_event * sites
+  one <- function(ship) n * u$sample + events * u$batch + events * ship + n * u$isotope
+  data.frame(events = events, samples_per_event = per_event, chem_samples = n, iso_samples = n,
+             cost_low = one(20), cost = one(35), cost_high = one(50))
+}
+
+# SBBV sampled `visits` times with the routine visits (shipped with them, so no extra shipment).
+# Adds chemistry samples, and isotopes when the option has isotopes, to every cost column.
+with_sbbv <- function(so, visits = 4) {
+  u <- unit_costs(); has_iso <- so$iso_samples > 0
+  add <- visits * u$sample + ifelse(has_iso, visits * u$isotope, 0)
+  so$chem_samples <- so$chem_samples + visits
+  so$iso_samples <- so$iso_samples + ifelse(has_iso, visits, 0)
+  for (k in intersect(c('total', 'total_low', 'total_high'), names(so))) so[[k]] <- so[[k]] + add
+  so
 }

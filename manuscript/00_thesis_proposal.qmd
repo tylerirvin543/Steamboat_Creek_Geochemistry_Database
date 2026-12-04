@@ -1533,7 +1533,7 @@ show_fig(
 
 # Further work: geophysics, a geologic model, and surface mapping {#sec-further}
 
-The last chapter describes work that goes beyond this proposal but is already partly prepared. Electrical resistivity lines, if the Lower Terrace landowners give permission and Christopher Kratt of UNR can run them, would give the extent of the clay-altered cap and the depth of the fissure zone. A Leapfrog 3-D model of the wells, logs, faults and fissures would group samples by what they have flowed through and let the choice of reactions in the geochemical models rest on the rock. Surface mapping of the terrace, built from the thermal imagery and the mapped fissures, would tie these together in a Lower Terrace model.
+The last chapter describes work that goes beyond this proposal but is already partly prepared. Electrical resistivity lines, if the Lower Terrace landowners give permission and Christopher Kratt of UNR can run them, would give the extent of the clay-altered cap and the depth of the fissure zone, and would be the first shallow resistivity image of the terrace since White's traverses of the 1950s and 1960s [@white1964b; @white1968c]; the 2021 Ormat magnetotelluric survey [@feucht2023] is on a different scale and does not appear to cover the terrace. A Leapfrog 3-D model of the wells, logs, faults and fissures would group samples by what they have flowed through and let the choice of reactions in the geochemical models rest on the rock. Surface mapping of the terrace, built from the thermal imagery and the mapped fissures, would tie these together in a Lower Terrace model.
 
 
 ## A geologic model and surface mapping of the Lower Terrace

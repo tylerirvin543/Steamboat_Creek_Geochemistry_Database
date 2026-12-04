@@ -76,8 +76,9 @@ run_monte_carlo_air_exclusion <- function(con,
   ..raw <- raw
   scen <- list(
     "Earlier version (QC-flagged readings only removed)" = list(pre = 0, sbgg = NA),
-    "Final: 3 days before each retrieval, SBGG air from 29 Sep" = list(pre = 3, sbgg = as.POSIXct("2026-09-29", tz = "UTC")),
+    "Final: SBGG removed from 29 Sep (open-air exposure); no other window" = list(pre = 0, sbgg = as.POSIXct("2026-09-29", tz = "UTC")),
     "Sensitivity: 7 days before retrieval, SBGG air from 25 Sep" = list(pre = 7, sbgg = as.POSIXct("2026-09-25", tz = "UTC")),
+    "Sensitivity: SBGG air from 1 Sep" = list(pre = 0, sbgg = as.POSIXct("2026-09-01", tz = "UTC")),
     "Sensitivity: 3 days before retrieval, SBGG air from 2 Oct" = list(pre = 3, sbgg = as.POSIXct("2026-10-02", tz = "UTC")))
   res <- list(); mcs <- list()
   for (nm in names(scen)) {
@@ -96,7 +97,7 @@ run_monte_carlo_air_exclusion <- function(con,
   fin <- mcs[[final_nm]]; fs <- res[[final_nm]]
   pal <- c(SBRR = "#0072B2", SBGG = "#D55E00")
   n_by <- fs |> group_by(site) |> summarise(n = first(n_readings))
-  cap <- sprintf("Source: real SBRR/SBGG specific-conductance record. QC-flagged readings, the 3 days before each retrieval, and SBGG from 2026-09-29\n(open-air exposure) are excluded. Readings used: SBRR %s, SBGG %s. 200 random start days per interval.",
+  cap <- sprintf("Source: real SBRR/SBGG specific-conductance record. QC-flagged readings and SBGG from 2026-09-29\n(open-air exposure) are excluded. Readings used: SBRR %s, SBGG %s. 200 random start days per interval.",
                  format(n_by$n[n_by$site == "SBRR"], big.mark = ","), format(n_by$n[n_by$site == "SBGG"], big.mark = ","))
   p1 <- ggplot(fs, aes(frequency_days, pct_mean, color = site)) +
     geom_line() + geom_point(size = 2) +

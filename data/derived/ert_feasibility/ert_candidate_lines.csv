@@ -1,0 +1,6 @@
+"line_id","purpose","centre_utm_e","centre_utm_n","bearing_deg","length_m","spacing_m","electrodes","approx_depth_m","priority"
+"A","Repeat of White traverse 19 across GS-1 (direct comparison with 1964 values)",263736,4362410,90,320,5,65,64,"high"
+"B","Cross-strike line over the fissure zone and capped pipe (SBW_0003, SBF_0001/2)",263959,4362772,106,320,5,65,64,"high"
+"C","Along White's southwest resistivity axis, GS-1 to South Steamboat well",263704,4362358,31,420,5,85,84,"medium"
+"D","Across the creek corridor at SBW_0001 (seepage to Steamboat Creek)",264097,4362595,90,240,4,61,48,"medium"
+"E","Resort tank area along the fault trend (separate resort warm ground from geothermal)",263848,4362495,16,240,4,61,48,"low"

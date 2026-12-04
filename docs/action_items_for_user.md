@@ -1116,3 +1116,12 @@ Report names: **IMR1** = UNEV 2007204 IMR Jan-June 2025.pdf; **IMR2** = UNEV2007
 4. **Trans Sierra (Section 27):** NDWR logs 11246 (108 ft) and 10947 (188 ft) are saved as unconfirmed leads for the Bianco well (`Well_Identity_Leads`). A surveyed position or the driller's log for the Bianco well would settle it. In a rebuilt database Bianco has no depth on file, so the depth comparison is skipped there.
 5. **Skalbeck's GS-6 row** is kept as a separate unconfirmed well (`GS-6 (Skalbeck 2001 Table 3)`); ST-9 has the same 289 m total depth and may be the real source of that depth.
 6. **Rebuild notes:** a full rebuild (DEMO, all sources) takes about 80 minutes, 34 of them OCR of the scanned well logs. The Skalbeck step fetches USGS 3DEP elevations and failed once on 504 timeouts from that service; re-running the step (it is idempotent) completes it. `unlink()` of the DEMO file fails silently on Windows if anything holds it open; the pipeline now stops with a message in that case.
+
+## 22. ERT feasibility (2026-11-25)
+
+1. **Read the 2018 deeds** (Washoe County Recorder 4859545 and 4859546) for any reservation of mineral or geothermal rights; ask Phil Busick whether geothermal rights beneath the Lower Sinter Terrace parcels are held by Leslie Land Company or leased to Ormat. Nothing about ownership is verified beyond WRMS and Nevada business records.
+2. **Georeference White et al. (1964) Plates 3 and 4** (resistivity traverse locations and graphs) in ArcGIS using GS-1, GS-3/4/8, South Steamboat well and sinter edges as control points; save traverse lines to `data/raw/arcgis/white_resistivity/`. The candidate line A bearing in `data/derived/ert_feasibility/ert_candidate_lines.csv` is a placeholder until this is done.
+3. **Ask Ormat** (Feucht and others, 2023) whether a station list or a shallow slice of the 2021 MT model near the Lower Terrace can be shared.
+4. **Add Lynne et al. (2008)** (Sedimentary Geology 210:111-131) to `docs/literature/`; it is not on file.
+5. **Send** `docs/outreach/ert_feasibility_memo.pdf` to Dr. Kratt once you have read it; confirm lines, spacing and the questions at the end first.
+6. The values in `historic_resistivity_inventory.csv` marked 'read by eye' come from the printed graphs on Plate 4 and are approximate; digitize them when the plates are georeferenced.
