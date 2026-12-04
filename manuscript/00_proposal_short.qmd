@@ -96,7 +96,7 @@ I have assembled these records, the historical literature and my own sampling in
 
 Only observations that bear on the research questions are shown here. More chemistry, temperature, conductance, pressure and earthquake records are in the Appendix, and the full chemistry is described in the Methods.
 
-**Where the sampled features are.** @fig-map shows my sampling locations over the thermal layer from the 1 October 2025 NBMG drone survey (O. Callahan), one of the surveys described by Lindsey and others [@lindsey2026]. The color scale tops out at 44 C and the yellow outlines are analyst annotations. At the north end, SBF_0001 and SBF_0002 are steaming rock crevices (fumaroles) along the fissure, and SBW_0003 is the shallow pipe, about 15 to 20 m deep, that erupted in June 2025 and was capped. SBW_0002 is the resort's outflow tank, pumped by an air-lift, and SBW_0001 is an abandoned, discharging well east of the creek on Phil Busick's property. To the south, SBS_0001 is a very low-flow, mossy, steamy and sulfurous spring out of rock, SBS_0002 is a seep in a rock cove on the west side, and a logger sits at a second spring (SBS_0006). In August 2026 Dave and I found a new bubbling hot spring among bedrock boulders near the creek, which I photographed on 27 September (@fig-hotspring). It has no name yet and lies adjacent to SBS_0002; the map plots it at the photo's GPS position, so the two symbols overlap.
+**Where the sampled features are.** @fig-map shows my sampling locations over the thermal layer from the 1 October 2025 NBMG drone survey (O. Callahan), one of the surveys described by Lindsey and others [@lindsey2026]. The color scale tops out at 44 C and the yellow outlines are analyst annotations. At the north end, SBF_0001 and SBF_0002 are steaming rock crevices (fumaroles) along the fissure, and SBW_0003 is the shallow pipe, about 15 to 20 m deep, that erupted in June 2025 and was capped. SBW_0002 is the resort's outflow tank, pumped by an air-lift, and SBW_0001 is an abandoned, discharging well east of the creek on Phil Busick's property. To the south, SBS_0001 is a very low-flow, mossy, steamy and sulfurous spring out of rock, SBS_0002 is a seep in a rock cove on the west side, and a logger sits at a second spring (SBS_0006). In August 2026 Dave and I found a new bubbling hot spring among bedrock boulders near the creek, which I photographed on 27 September (@fig-hotspring). It has no name yet. It lies adjacent to SBS_0002 on a sand bar toward the creek, where I could not place a logger. During my November observations, with higher stream levels, it was covered and no longer spouting. On the map it is plotted slightly west and north of SBS_0002, so the two symbols touch.
 
 ![Sampling locations over the thermal layer, Lower Sinter Terrace. Thermal layer: 1 October 2025 NBMG drone survey (O. Callahan). Brighter colors are warmer; the scale tops out at 44 C.](../output/figures/manuscript/proposal_location_map.png){#fig-map width=62%}
 
@@ -176,6 +176,10 @@ Possible outcomes for each question are in @tbl-outcomes.
 
 # Methods
 
+
+## Data management and reproducibility
+
+The data behind this work (field and laboratory chemistry, logger records, well and spring locations, agency and literature records) are held in one relational database, built and documented with R scripts in RStudio and kept in a GitHub repository. The scripts load each source, check it, and record where every value came from, so any figure or table in this proposal can be regenerated from the raw files. The database is a way to relate and store the data and to document methods and analyses reproducibly. It is not a research question, and I describe it here only because the synthesis of these records is a product of the thesis (see the expected products).
 
 ## Chemistry and fluid evolution (RQ1)
 
@@ -266,7 +270,7 @@ The conductivity work has a wider use. A logger pair above and below a suspected
 
 # Timeline and expected products
 
-The work will deliver a characterization of the terrace's thermal features and a geochemical account of how one parent fluid could evolve into them; an updated geologic map; if access is granted, a resistivity image that repeats White's traverses; a tested relation between conductance and chloride at two creek stations with an error bound and a minimum sampling interval; an updated picture of thermal discharge before and after the eruption; and a network summary. Two manuscripts are planned: one on the hydrochemical evolution of the terrace after the eruption, and one on conductivity-based chloride monitoring.
+The work will deliver a characterization of the terrace's thermal features and a geochemical account of how one parent fluid could evolve into them; an updated geologic map; if access is granted, a resistivity image that repeats White's traverses; a tested relation between conductance and chloride at two creek stations with an error bound and a minimum sampling interval; an updated picture of thermal discharge before and after the eruption; a network summary; and the relational database and scripts that synthesize the field, laboratory, logger and agency records and reproduce the analyses, archived on GitHub. Two manuscripts are planned: one on the hydrochemical evolution of the terrace after the eruption, and one on conductivity-based chloride monitoring.
 
 | Period | Work |
 |---------------------|----------------------------------------------------------|
@@ -341,4 +345,4 @@ cat(pipe_table(w, widths = c(22, 26, 26, 26), caption = 'Monitoring-network reco
 
 ![Depth to water at the sites with measurements.](../output/figures/manuscript/historical_water_level_by_well.png){#fig-app-wl width=90%}
 
-![The new bubbling hot spring among bedrock boulders near Steamboat Creek, photographed 27 September 2026. It has not been named.](../output/figures/manuscript/field_photo_new_hot_spring_20260927.jpg){#fig-hotspring width=45%}
+![The new bubbling hot spring among bedrock boulders near Steamboat Creek, photographed 27 September 2026. It has not been named; it was covered by higher stream levels by November.](../output/figures/manuscript/field_photo_new_hot_spring_20260927.jpg){#fig-hotspring width=45%}

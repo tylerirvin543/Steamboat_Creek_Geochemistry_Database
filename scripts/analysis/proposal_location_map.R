@@ -4,7 +4,7 @@ library(ggplot2)
 build_proposal_location_map <- function(con, out = "output/figures/manuscript/proposal_location_map.png") {
   r <- terra::rast("data/raw/IR/Callahan_2025/thermalmap_lowersinterter.tif")
   loc <- DBI::dbGetQuery(con, "select name, longitude, latitude from Locations where name in ('SBF_0001','SBF_0002','SBW_0003','SBS_0001','SBS_0002','SBS_0006','SBW_0001','SBW_0002')")
-  loc <- rbind(loc, data.frame(name = "New hot spring (Sept 2026)", longitude = -119.7398, latitude = 39.3804))
+  loc <- rbind(loc, data.frame(name = "New hot spring (Sept 2026)", longitude = -119.73986, latitude = 39.38046))
   pts <- sf::st_transform(sf::st_as_sf(loc, coords = c("longitude", "latitude"), crs = 4326), 26911)
   xy <- sf::st_coordinates(pts); loc$x <- xy[, 1]; loc$y <- xy[, 2]
   e <- terra::ext(min(loc$x) - 40, max(loc$x) + 60, min(loc$y) - 40, max(loc$y) + 40)
