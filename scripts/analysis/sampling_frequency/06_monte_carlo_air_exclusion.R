@@ -11,10 +11,10 @@
 #   2. The `pre_retrieval_days` before each retrieval/relaunch, both loggers.
 #      Field notes say the loggers sat in air for at least several days before
 #      each pull; EC alone does not show it, so this window is a stated choice.
-#   3. SBGG from `sbgg_air_start` to the end of the record. Field knowledge:
-#      SBGG began to be exposed to open air in late September to early October;
-#      the logger temperature record shows the daily range rising from about
-#      5 C to 7-8 C from 2026-09-29, which is used as the onset date.
+#   3. SBGG from 29 Sep to the 10 Oct relaunch (first valid reading 15:54 local). The logger was found in air at
+#      the 10 Oct visit; EC does not show it, but the logger temperature does (daily range jumps from about 4 to 7 C
+#      on 29 Sep while SBRR is unchanged, and returns to about 4 C then 2-3 C after the relaunch). Readings after the
+#      relaunch are kept. A 1 Sep and a 25 Sep start are run as sensitivity tests.
 #
 # The reference series is the logger SC record itself (stand-in for the dense
 # chloride series a fitted Cl-SC model will eventually provide), as before.
@@ -74,18 +74,19 @@ run_monte_carlo_air_exclusion <- function(con,
     out_csv = "data/derived/sampling_frequency/mc_air_exclusion_summary.csv") {
   raw <- get_sc_record(con)
   ..raw <- raw
+  LA <- "America/Los_Angeles"
+  relaunch <- as.POSIXct("2026-10-10 15:54", tz = LA)   # first valid SBGG reading after the 10 Oct visit
   scen <- list(
-    "Earlier version (QC-flagged readings only removed)" = list(pre = 0, sbgg = NA),
-    "Final: SBGG removed from 29 Sep (open-air exposure); no other window" = list(pre = 0, sbgg = as.POSIXct("2026-09-29", tz = "UTC")),
-    "Sensitivity: 7 days before retrieval, SBGG air from 25 Sep" = list(pre = 7, sbgg = as.POSIXct("2026-09-25", tz = "UTC")),
-    "Sensitivity: SBGG air from 1 Sep" = list(pre = 0, sbgg = as.POSIXct("2026-09-01", tz = "UTC")),
-    "Sensitivity: 3 days before retrieval, SBGG air from 2 Oct" = list(pre = 3, sbgg = as.POSIXct("2026-10-02", tz = "UTC")))
+    "Earlier version (QC-flagged readings only removed)" = list(pre = 0, from = NA, to = NA),
+    "Final: SBGG removed 29 Sep to the 10 Oct relaunch (open-air exposure)" = list(pre = 0, from = as.POSIXct("2026-09-29 00:00", tz = LA), to = relaunch),
+    "Sensitivity: SBGG removed 1 Sep to the 10 Oct relaunch" = list(pre = 0, from = as.POSIXct("2026-09-01 00:00", tz = LA), to = relaunch),
+    "Sensitivity: SBGG removed 25 Sep to the 10 Oct relaunch" = list(pre = 0, from = as.POSIXct("2026-09-25 00:00", tz = LA), to = relaunch))
   res <- list(); mcs <- list()
   for (nm in names(scen)) {
     s <- scen[[nm]]
     d <- raw |> filter(is.na(qc_flag))
     if (s$pre > 0) { rt <- retrieval_times(raw); for (i in seq_len(nrow(rt))) d <- d |> filter(!(site == rt$site[i] & timestamp >= rt$t[i] - s$pre * 86400 & timestamp <= rt$t[i] + 3600)) }
-    if (!is.na(s$sbgg)) d <- d |> filter(!(site == "SBGG" & timestamp >= s$sbgg))
+    if (!is.na(s$from)) d <- d |> filter(!(site == "SBGG" & timestamp >= s$from & timestamp < s$to))
     mc <- bind_rows(run_mc_site(d, "SBRR"), run_mc_site(d, "SBGG"))
     mcs[[nm]] <- mc; res[[nm]] <- summ(mc, nm)
   }
@@ -97,7 +98,7 @@ run_monte_carlo_air_exclusion <- function(con,
   fin <- mcs[[final_nm]]; fs <- res[[final_nm]]
   pal <- c(SBRR = "#0072B2", SBGG = "#D55E00")
   n_by <- fs |> group_by(site) |> summarise(n = first(n_readings))
-  cap <- sprintf("Source: real SBRR/SBGG specific-conductance record. QC-flagged readings and SBGG from 2026-09-29\n(open-air exposure) are excluded. Readings used: SBRR %s, SBGG %s. 200 random start days per interval.",
+  cap <- sprintf("Source: real SBRR/SBGG specific-conductance record. QC-flagged readings and SBGG from 2026-09-29 to the 2026-10-10 relaunch\n(open-air exposure) are excluded. Readings used: SBRR %s, SBGG %s. 200 random start days per interval.",
                  format(n_by$n[n_by$site == "SBRR"], big.mark = ","), format(n_by$n[n_by$site == "SBGG"], big.mark = ","))
   p1 <- ggplot(fs, aes(frequency_days, pct_mean, color = site)) +
     geom_line() + geom_point(size = 2) +

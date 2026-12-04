@@ -103,16 +103,14 @@ build_conductivity_chloride_figure <- function(con, out_dir = "output/figures/ma
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   source("scripts/analysis/sampling_frequency/06_monte_carlo_air_exclusion.R", local = TRUE)
   source("scripts/analysis/conservative_tracer_ratios.R", local = TRUE)
-  ec <- get_sc_record(con); rt <- retrieval_times(ec)
+  ec <- get_sc_record(con); LA <- "America/Los_Angeles"
   ec$class <- ifelse(!is.na(ec$qc_flag), "QC-flagged", "Used")
-  for (i in seq_len(nrow(rt))) ec$class[ec$site == rt$site[i] & is.na(ec$qc_flag) &
-                                          ec$timestamp >= rt$t[i] - 3 * 86400 & ec$timestamp <= rt$t[i] + 3600] <- "Open-air days before retrieval"
-  ec$class[ec$site == "SBGG" & is.na(ec$qc_flag) & ec$timestamp >= as.POSIXct("2026-09-29", tz = "UTC")] <- "Open-air days before retrieval"
+  ec$class[ec$site == "SBGG" & is.na(ec$qc_flag) & ec$timestamp >= as.POSIXct("2026-09-29 00:00", tz = LA) & ec$timestamp < as.POSIXct("2026-10-10 15:54", tz = LA)] <- "Deleted: SBGG in open air"
   ec$site <- factor(ec$site, c("SBRR", "SBGG"), c("SBRR (Rhodes Road, upstream)", "SBGG (Geiger Grade, downstream)"))
   cl <- .creek_chloride(con); cl <- cl[!is.na(cl$Cl) & !is.na(cl$date) & cl$date >= as.Date("2025-01-01"), ]
   win <- range(ec$timestamp)
-  xr <- as.POSIXct(c("2025-01-01", "2026-11-14"), tz = "UTC")
-  pal <- c("Used" = "#0072B2", "Open-air days before retrieval" = "#999999", "QC-flagged" = "#D55E00")
+  xr <- as.POSIXct(c("2025-01-01", "2026-11-30"), tz = "UTC")
+  pal <- c("Used" = "#0072B2", "Deleted: SBGG in open air" = "#999999", "QC-flagged" = "#D55E00")
   p1 <- ggplot(ec, aes(timestamp, sc_25c, color = class)) + .quake_ticks(con, xr) + geom_point(size = 0.2, alpha = 0.7) + scale_linetype_manual(NULL, values = c("within 15 km" = "solid", "15-60 km" = "dotted")) +
     facet_wrap(~site, ncol = 1, scales = "free_y") + scale_color_manual(NULL, values = pal) +
     guides(color = guide_legend(override.aes = list(size = 2, alpha = 1))) +
@@ -129,7 +127,7 @@ build_conductivity_chloride_figure <- function(con, out_dir = "output/figures/ma
     title = "Conductivity record and creek chloride samples",
     caption = paste0("Loggers began 2026-07-15. Creek chloride samples on file inside the logger record: ", n_in,
                      ". The only recent pair is 2026-05-01 (SBRR and SBBV), before deployment;\ncalibration samples will fall in the shaded band.\n",
-                     "Open-air days: three days before each retrieval, and SBGG from 2026-09-29 (daily temperature\nrange rises). Chloride is plotted on its own axis, not scaled to conductance."),
+                     "Deleted (grey): SBGG from 2026-09-29 to the 2026-10-10 relaunch, when it was found in open air (daily temperature\nrange rises). Chloride is plotted on its own axis, not scaled to conductance."),
     theme = theme(plot.caption = element_text(hjust = 0, size = 8)))
   ggsave(file.path(out_dir, "conductivity_chloride_timeseries.png"), fig, width = 9, height = 8, dpi = 170)
   invisible(fig)

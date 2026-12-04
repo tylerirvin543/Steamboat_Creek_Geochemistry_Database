@@ -16,7 +16,7 @@ build_cost_benefit_figure <- function(con, out = file.path(.out, "cost_benefit_o
   source("scripts/analysis/sampling_frequency/06_monte_carlo_air_exclusion.R")
   raw <- get_sc_record(con)
   d <- raw |> filter(is.na(qc_flag))
-  d <- d |> filter(!(site == "SBGG" & timestamp >= as.POSIXct("2026-09-29", tz = "UTC")))
+  LA <- "America/Los_Angeles"; d <- d |> filter(!(site == "SBGG" & timestamp >= as.POSIXct("2026-09-29 00:00", tz = LA) & timestamp < as.POSIXct("2026-10-10 15:54", tz = LA)))
   mc <- bind_rows(run_mc_site(d, "SBRR", freqs = c(7, 14, 30)), run_mc_site(d, "SBGG", freqs = c(7, 14, 30)))
   err <- summ(mc, "final") |> group_by(frequency_days) |>
     summarise(err = mean(pct_mean), err_p95 = mean(pct_p95), .groups = "drop")
@@ -45,7 +45,7 @@ old <- getOption("steamboat.qa_frac"); options(steamboat.qa_frac = 0, steamboat.
     guides(fill = guide_legend(override.aes = list(shape = 21))) +
     labs(x = "Laboratory cost, central estimate (US$)", y = "Reconstruction error (% of mean conductance)",
          title = "Sampling options: cost against error",
-         caption = "Points: mean error across SBRR and SBGG, 200 random campaigns; bars extend to the mean 95th percentile. Error is for the conductance\nreconstruction and does not include the chloride calibration. Monthly error rests on about three samples per campaign. Costs include the 7-day window.") +
+         caption = "Points: mean error across SBRR and SBGG, 200 random campaigns; bars extend to the mean 95th percentile. Error is for the conductance\nreconstruction and does not include the chloride calibration. Monthly error rests on about four samples per campaign. Costs include the 7-day window.") +
     theme_steamboat(base_size = 10) + theme(plot.caption = element_text(hjust = 0, size = 7.5))
   ggsave(out, g, width = 7.5, height = 5, dpi = 200, bg = "white"); invisible(pts)
 }
