@@ -292,7 +292,7 @@ svg_txt <- export_svg(g)
 
 rsvg_png(
   charToRaw(svg_txt),
-  file = "steamboat_poster_workflow.png",
+  file = "Figures/steamboat_poster_workflow.png",
   width = 9000,
   height = 6000
 )

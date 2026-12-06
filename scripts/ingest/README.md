@@ -168,3 +168,4 @@ After ingestion completes successfully (via `run_pipeline.R`):
 | `register_trans_sierra_leads.R` | `NDWR_WellLog_Index` Trans Sierra Water logs | `Well_Identity_Leads` | candidates for the Bianco well, unconfirmed |
 | `apply_white_gs_hole_corrections.R` | `data/raw/wells/white_gs_hole_corrections.csv` | `Wells` | stated depth/altitude/position for the USGS GS holes; splits Skalbeck's GS-6 row |
 | `apply_fault_dip_attributes.R` | `data/raw/arcgis/faults/fault_dip_attributes.csv` | `Fault_Traces` | literature dip direction/angle with source, zone-level |
+| `apply_well_coordinate_corrections.R` | `data/raw/wells/well_coordinate_corrections.csv` | `Wells` | reviewed coordinate corrections, guarded by the recorded old coordinate; runs after NDOM and NBMG. NDOM now loads before the NBMG compilation, and `ingest_white_geyser_features.R` runs twice (a second pass after Skalbeck, Collar and the well logs) |

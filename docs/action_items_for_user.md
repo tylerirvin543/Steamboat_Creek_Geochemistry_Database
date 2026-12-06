@@ -102,7 +102,7 @@ have changed since drilling, so do not use it to match. Record the result in `We
 ### Field task: find where the resort discharge goes, and measure it
 
 Goal: put a real number on the resort's pumped discharge so it can be separated from natural spring and
-seep inflow in the SBRR-SBBV chloride budget (`docs/resort_discharge_budget_notes.md`). Until then the
+seep inflow in the SBRR-SBBV chloride budget (`docs/notes/resort_discharge_budget_notes.md`). Until then the
 resort share is only a sensitivity range (about 1-17% of the thermal inflow for 1-10 L/s; historical
 60 gpm average = 6.7%, 155 gpm peak = 17.3%).
 
@@ -1101,7 +1101,7 @@ Report names: **IMR1** = UNEV 2007204 IMR Jan-June 2025.pdf; **IMR2** = UNEV2007
 ## 20. Proposal items for you (2026-11-08)
 
 1. Fill in the courses-and-credits table (`tbl-credits` in `manuscript/00_thesis_proposal.qmd`, section 'Program of study') and confirm the course numbers.
-2. Supply or adapt figure slots F1, F3, F4, F5, F7 and F8 (see `tbl-figslots` and `docs/proposal_overview_and_micander_crosswalk.md`).
+2. Supply or adapt figure slots F1, F3, F4, F5, F7 and F8 (see `tbl-figslots` and `docs/notes/proposal_overview_and_micander_crosswalk.md`).
 3. Confirm whether logger A009 sits where the July 2025 resort-tank logger in Lindsey and others sat; the 2025 trace reads about 10 C cooler.
 4. Decide whether to approach Christopher Kratt about resistivity lines (needs property permission) and whether to approach Ormat.
 5. Ask NBMG (Cary Lindsey, Owen Callahan) for the flight date of `thermalmap_lowersinterter.tif`, the six TGCP surface-temperature readings, and the single-band temperature raster.
@@ -1125,3 +1125,10 @@ Report names: **IMR1** = UNEV 2007204 IMR Jan-June 2025.pdf; **IMR2** = UNEV2007
 4. **Add Lynne et al. (2008)** (Sedimentary Geology 210:111-131) to `docs/literature/`; it is not on file.
 5. **Send** `docs/outreach/ert_feasibility_memo.pdf` to Dr. Kratt once you have read it; confirm lines, spacing and the questions at the end first.
 6. The values in `historic_resistivity_inventory.csv` marked 'read by eye' come from the printed graphs on Plate 4 and are approximate; digitize them when the plates are georeferenced.
+
+## 23. Proposed ERT lines and cleanup (2026-12-06)
+
+1. **Digitize White's Traverses 25, 2 and 17** (P1 crosses all three) before the survey; the proposal and `proposed_ert_line_crossings_2026-12.csv` list the crossings.
+2. **Confirm the five lines (P1-P5)** with Dr. Kratt: lengths, spacing, minimum set P1-P3 (2-3 days), and the optional repeat of Traverse 5 (P3b).
+3. **`database/archive/` holds 48 GB (112 backups).** Say how many of the newest to keep; nothing was deleted.
+4. Items moved aside during cleanup are in the assistant scratch folder `cleanup_trash/` and can be restored; delete them when you are sure.

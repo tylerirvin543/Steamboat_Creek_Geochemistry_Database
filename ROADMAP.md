@@ -402,3 +402,4 @@ characterized in `notebooks/01_conductivity_temporal_structure.qmd`:
   given the risk/reward of the fix attempted.
 - `data/derived/qc/` stays untracked in git by design (disposable,
   regenerable QC output).
+- The proposed ERT survey lines P1-P5 are defined (`data/derived/ert_feasibility/proposed_ert_lines_2026-12.csv`); White's Traverses 25, 2 and 17 still need digitizing, and access is conditional on the spa. A clean DEMO rebuild is the check after any ingest change (2026-12-06).

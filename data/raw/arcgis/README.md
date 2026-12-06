@@ -11,6 +11,8 @@ created it; don't "fix" it, ingest scripts reference the exact path).
 
 ## Current contents
 
+- **`white_plate3/plate3_added_control_points.csv`** (hand-maintained; `git add -f`): extra control points for the Plate 3 georeference refinement (`id, col, row, lon, lat, uncertainty_m, use, source, note`; `use` is `yes` or `validation`). Used by `scripts/analysis/plate3_georef_refine.R`.
+
 - **`dhakal .shp/Steamboat_wells_dhakal.shp`** — 12+ well points
   digitized from the Dhakal et al. (2025) production/injection-well
   flow diagram, cross-validated against independently-sourced NBMG

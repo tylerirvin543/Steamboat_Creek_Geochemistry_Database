@@ -118,3 +118,6 @@ than hand-editing:
 | `qc/` | `scripts/qc/qc_data_integrity_checks.R` |
 | `phreeqc_inputs/`, `phreeqc_outputs/`, `inverse_models/` | `scripts/phreeqc/*.R` |
 | `clustering/` | `scripts/analysis/cluster_hydrochemical_facies.R` (not currently written here automatically — see that script's own header) |
+| `ert_feasibility/`, `fault_offsets/`, `white_plate2/`, `white_plate3/`, `thermal_areas/` (tables) | viewer, fault, ERT and thermal analysis scripts in `scripts/analysis/` |
+
+**Tracking rules for `data/derived/`:** small CSV tables are tracked. Rasters (`*.tif`), the ArcGIS export folder `arcgis_export_26911/` (about 540 MB) and the White traverse plate crops (`white_traverses/*.png`) are git-ignored and regenerated from scripts; the two digitized traverse CSVs stay tracked.

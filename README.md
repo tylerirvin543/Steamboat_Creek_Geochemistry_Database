@@ -531,25 +531,19 @@ raw observations with downstream interpretation.
 
 ## Repository Structure
 
-├── **data/**\_\_\_\_\_\_\_\_\_\_\_# Raw, processed, and derived data  
-├── **database/**\_\_\_\_\_\_\_# SQLite database and schema
-documentation  
-├── **docs/**\_\_\_\_\_\_\_\_\_\_\_# Documentation and Manuscript
-storage  
-├── **scripts/**\_\_\_\_\_\_\_\_\_# Ingestion, QC, modeling,
-visualization  
-├── **phreeqc/**\_\_\_\_\_\_\_\_# PHREEQC templates and runs (later
-stage)  
-├── **docs/**\_\_\_\_\_\_\_\_\_\_\_# Workflow diagrams and methodology  
-├── **figures/**\_\_\_\_\_\_\_\_\_# Generated plots and maps  
-├── .gitignore  
-├── .RData  
-├── .Rhistory  
-├── index.html\_\_\_\_\_\_\_# Pre-rendered demonstration output  
-├── index.Rmd\_\_\_\_\_\_\_# Reproducible demonstration document  
-├── README.html\_\_\_\_\_# Pre-rendered Instructional output  
-├── README.md\_\_\_\_\_\_\_# Reproducible Instructional document  
-└── Steamboat_project.Rproj
+```
+data/           raw (gitignored), processed, derived (small tables tracked; rasters and exports ignored)
+database/       SQLite databases (gitignored), schema files 01-31, archive/ of timestamped backups (local only)
+scripts/        ingest/, analysis/, qc/, phreeqc/, leapfrog/, templates/, documentation/, run_pipeline.R
+notebooks/      living reference notebooks 01-10 and 00_full_report.qmd
+manuscript/     short thesis proposal (00_proposal_short.qmd) and chapter drafts
+docs/           GitHub Pages site output, notes/ (working notes), outreach/, action_items_for_user.md
+website/        R Markdown sources for the documentation site
+phreeqc/        PHREEQC run inputs/outputs
+Figures/        hand-made and template-generated figures (isotope, diagram and upflow plots)
+output/         generated figures, viewer, reports (gitignored)
+README.md, ROADMAP.md, AGENTS.md, Steamboat_project.Rproj
+```
 
 ------------------------------------------------------------------------
 
@@ -824,6 +818,9 @@ project-level README concise.
 
 - `docs/README.md`  
   Contains workflow diagrams, methodology notes, and manuscript drafts.
+
+- `docs/notes/`
+  Dated working notes (viewer audit, resort discharge budget, proposal overview crosswalk).
 
 Users are encouraged to start here, then follow links into
 subdirectories for implementation details.
@@ -1108,6 +1105,9 @@ source types (each with its own idempotent ingest script, wired into
 | NDOM (Nevada Division of Minerals) well-permit records (permit #, API #, BLM lease #, well type, status, spud/completion dates, total depth, elevation, UTM coordinates) | `data/raw/ndom/Ormat Steamboat Wells.xlsx` | `ingest_ndom_wells.R` (cross-validates existing coordinates -- see "NDOM Well-Permit Cross-Validation" below) |
 | NDWR spring/stream flow (daily discharge, cfs) | any directory with a `SiteData`/`SpringAndStreamFlow`-shaped two-sheet xlsx pair, e.g. `data/raw/ndwr/TM_Spring_Stream_Flowdata_*_files/` | `ingest_ndwr_stream_flow.R` |
 | Fissure/fumarole free-gas chemistry (dry-gas composition, carbon isotopes, noble-gas ratios) | `data/raw/gas(new)/fischer_gas_2026_clean.csv` (hand-transcribed from the real multi-block source spreadsheet) | `ingest_fischer_gas_data.R` (also runs the air correction, D'Amore-Panichi geothermometry, and historical comparison -- see `scripts/analysis/gas_air_correction.R`/`gas_historical_comparison.R`) |
+| Reviewed well coordinate corrections (old coordinate guard, source, uncertainty, reason) | `data/raw/wells/well_coordinate_corrections.csv` (git-ignored; `git add -f`) | `apply_well_coordinate_corrections.R` |
+| Extra Plate 3 georeference control points | `data/raw/arcgis/white_plate3/plate3_added_control_points.csv` | `scripts/analysis/plate3_georef_refine.R` |
+| USGS NHD creek and ditch lines (re-downloadable cache) | `data/raw/hydro/nhd_steamboat_flowlines.gpkg` | `build_3d_viewer.R` via `fetch_nhd_flowlines()` |
 
 **Note on `data/raw/ndwr/` layout:** the NDWR SiteData/WaterLevelData xlsx
 files live *inside* their corresponding `*_WellLogQuery_..._files/`
@@ -1183,6 +1183,28 @@ Troubleshooting section below) and produces:
 Runs automatically, unconditionally, in the pipeline's export stage
 (`build_data_availability_outputs(con)` in `run_pipeline.R`) -- it's
 read-only reporting, not gated by any `RUN_INGEST` flag.
+
+# 3D Viewer
+
+`scripts/analysis/build_3d_viewer.R` writes `output/viewer/steamboat_3d_viewer.html`, a self-contained plotly page (about 59 MB) with a side panel that switches layers on and off: terrain, faults and projected fault planes, fissures, White (1964) traverses with resistivity curtains and geophysical points, White geologic maps and sections, creek and ditch lines, a schematic water table, database wells and sites, the July and October 2025 drone thermal grids, and the proposed ERT lines. Inputs are the DEM mosaic and GeoPackages in `data/derived/arcgis_export_26911/` (git-ignored, regenerated), the database and `data/derived/thermal_areas/`. Run `source('scripts/analysis/build_3d_viewer.R'); build_3d_viewer()`. Limits: curtains are two nominal depth blocks, not inversions; the water table is a visualization aid; thermal layers are skin temperature. `scripts/analysis/proposal_viewer_figure.R` captures the scene used in the thesis proposal (needs Microsoft Edge and the `chromote` package).
+
+# Well Coordinate Corrections and Precedence
+
+`data/raw/wells/well_coordinate_corrections.csv` is applied by `apply_well_coordinate_corrections.R` after every NDOM and NBMG ingest. A row applies only while the stored coordinate still equals its recorded old coordinate (1 m), so a later manual fix is never overwritten, and a rebuild puts the correction back. The old coordinate and the reason stay in `Wells.notes`. Where sources disagree, the order of preference is: field GPS or a DEM-corroborated position; NDOM permit coordinates (about 30 m); plate- or sheet-based historic positions (about 50 to 75 m); NDWR PLSS cross-references (about 800 m); NBMG compilation coordinates (stated 75 m, some kilometres off). A lower-ranked source wins only with a stated reason in the `reason` column.
+
+# NDOM Permit Elevation Screen
+
+Permit elevations from NDOM are compared with the 1 m DEM at the well position (`data/derived/ndom_permit_elevation_vs_dem.csv`); implausible values are not used and are listed in `ndom_permit_elevation_screen.csv`, so DEM-derived elevations are not replaced by bad permit values. `viewer_audit_well_elevation_vs_dem.csv` is the same comparison for every well drawn in the viewer.
+
+# Plate 3 Georeference Refinement
+
+`scripts/analysis/plate3_georef_refine.R` keeps the ArcGIS affine georeference of White (1968) Plate 3 and adds a local radial-basis shift that honors extra control points (`data/raw/arcgis/white_plate3/plate3_added_control_points.csv`); validation points are only checked. The result is an axis-aligned UTM raster for the viewer (`data/derived/white_plate3/`).
+
+# Clean Rebuild Order and What It Caught
+
+A clean DEMO rebuild (delete the DEMO file first; the reset now stops if the file cannot be removed) exposes order dependence that a grown operational database hides. Found so far: NDOM must load before NBMG (fill-only ingestion never replaces coarse NBMG coordinates with precise permit ones); the White/Geyser feature ingest needs a second pass after Skalbeck, Collar and the well logs create GS-1 and Herz 1/2; and several ingest steps assumed rows that a fresh database does not yet have. After changing any ingest, compare a clean DEMO against operational.
+
+------------------------------------------------------------------------
 
 # Well & Facility Flow Network
 

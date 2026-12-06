@@ -265,7 +265,7 @@ temp_plot
 
 
 ggsave(
-  "thermal_upflow_outflow_grc.png",
+  "Figures/thermal_upflow_outflow_grc.png",
   temp_plot,
   width = 12,
   height = 6,
