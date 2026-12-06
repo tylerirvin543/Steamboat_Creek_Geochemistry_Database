@@ -1,0 +1,8 @@
+"section","drawn_fault_dip_deg_E","drawn_fault_surface_offset_from_hole_m","white_trace_crossing_offset_from_hole_m","mismatch_m","azimuth_deg","aligned_fault","shift_applied_by_toggle_m"
+"gs1",72,37,45,9,120,TRUE,9
+"ss",79,-14,51,65,120,FALSE,NA
+"ss",78,52,51,-1,120,TRUE,-1
+"gs5",67,36,119,83,80,FALSE,NA
+"gs5",71,111,119,8,80,TRUE,8
+"gs348",70,183,219,36,80,FALSE,NA
+"gs348",70,220,219,-1,80,TRUE,-1

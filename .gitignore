@@ -117,3 +117,15 @@ docs/literature/
 # Regenerable NDEP PRR OCR cache and working files
 data/derived/ndep_prr_ocr/*/
 data/derived/ndep_prr_ocr/*.rds
+
+# ==================================================
+# DERIVED RASTERS / ARCGIS EXPORTS (2026-12-06)
+# Large and regenerable from scripts (DEM mosaic 559 MB, TIR grids, plate crops).
+# Small derived CSV tables stay tracked.
+# ==================================================
+data/derived/arcgis_export_26911/
+data/derived/**/*.tif
+data/derived/white_traverses/*.png
+data/derived/white_traverses/superseded/
+data/derived/white_traverses/work/
+data/derived/white_traverses/work_ms/

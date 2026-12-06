@@ -1,0 +1,6 @@
+"group","n","rms_m","max_m"
+"added points fitted (use = yes)",1,0,0
+"honored user GCPs",1,0,0
+"validation points (not fitted)",2,14.8,19.9
+"other user GCPs (not fitted), before",15,12.2,23.3
+"other user GCPs (not fitted), after",15,12.6,23.3

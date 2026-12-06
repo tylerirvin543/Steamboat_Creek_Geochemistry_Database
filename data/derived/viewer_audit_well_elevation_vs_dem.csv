@@ -1,0 +1,177 @@
+"well_id","well_name","well_role","elevation_m","dem_m","diff_m","coordinate_source","coordinate_uncertainty_m"
+80,"PW-2","production",1412.4432,1443.97154609909,-31.5283460990909,"ndom_permit_data",30
+91,"44-32","production",1581.912,1551.83268363189,30.0793163681076,"nbmg_geothermal_wells",50
+213,"Peigh","unknown",1442,1412.6711562018,29.3288437982026,"white_geyser_society_gis_digitized",75
+190,"Cox I-1","injection",1539.24,1568.12071557555,-28.8807155755478,"nbmg_geothermal_wells",75
+135,"38-28-2","production",1399.032,1423.19637844399,-24.1643784439939,"ndom_permit_data",30
+136,"37-28-1","production",1399.032,1422.35684669556,-23.3248466955647,"ndom_permit_data",30
+133,"25-28-1","production",1395.984,1417.88601503129,-21.9020150312942,"ndom_permit_data",30
+130,"16-28","production",1405.128,1426.74321128265,-21.6152112826539,"ndom_permit_data",30
+137,"47-28","production",1399.032,1420.34841563112,-21.3164156311191,"ndom_permit_data",30
+132,"25-28-2","production",1402.08,1421.68115035731,-19.6011503573147,"ndom_permit_data",30
+131,"26-28","production",1402.08,1420.18377003901,-18.1037700390089,"ndom_permit_data",30
+79,"PW-1","production",1453,1438.15937730667,14.8406226933264,"collar1990_plate3_georeferenced",50
+134,"36-28","injection",1399.032,1413.42121728982,-14.3892172898229,"ndom_permit_data",30
+89,"14A-33","production",1481.9376,1469.05525262705,12.8823473729456,"nbmg_geothermal_wells",50
+94,"21-5R","production",1744.0656,1735.2706388244,8.79496117559847,"ndom_permit_data",30
+209,"Curti Domestic Well","unknown",1379,1387.54219903346,-8.54219903345938,"ndwr_welllogquery",50
+77,"78-29","production",1466.088,1458.08563246311,8.00236753689319,"nbmg_geothermal_wells",75
+104,"23-33RD","injection",1469.4408,1477.15142577519,-7.71062577519046,"ndom_permit_data",30
+75,"35-28","injection",1394.46,1401.35660912534,-6.89660912534146,"nbmg_geothermal_wells",50
+105,"43-33","injection",1458.1632,1464.96269923292,-6.79949923292384,"nbmg_geothermal_wells",50
+249,"GS-7","unknown",1531.6,1537.45497300479,-5.85497300479301,"collar1990_plate3_georeferenced",50
+204,"Pine Tree Ranch-2","domestic",1414,1418.85165629416,-4.8516562941636,"collar1990_plate3_georeferenced",50
+74,"45-28","injection",1389.888,1394.15305741115,-4.26505741115056,"nbmg_geothermal_wells",50
+203,"Pine Tree Ranch-1","domestic",1415,1419.09750497786,-4.09750497785626,"collar1990_plate3_georeferenced",50
+103,"IW-3","injection",1433,1436.9840191599,-3.98401915990212,"collar1990_plate3_georeferenced",50
+208,"Curti Barn Well (geothermal)","unknown",1379,1382.81845378173,-3.8184537817333,"nbmg_geothermal_wells",75
+106,"42A-32","injection",1497.4824,1494.54808366779,2.93431633221144,"nbmg_geothermal_wells",50
+143,"14-33","production",1481.9376,1479.21392482812,2.72367517188263,"ndom_permit_data",30
+127,"87-29-2","production",1440.18,1442.58044560739,-2.40044560739011,"ndom_permit_data",30
+102,"IW-2","injection",1431.3408,1433.4467841404,-2.10598414039487,"ndom_permit_data",30
+90,"34-32","production",1554.1752,1556.04873844696,-1.87353844695508,"ndom_permit_data",30
+76,"46-28","injection",1402.08,1403.76583566849,-1.68583566849406,"arcgis_satellite_overlay",50
+210,"Herz Domestic Well","unknown",1399,1400.1749635707,-1.17496357070263,"ndwr_welllogquery",50
+125,"28-32","production",1705.0512,1705.86657414373,-0.815374143726785,"ndom_permit_data",30
+123,"Obs Well 3","monitor",1432.8648,1433.67870667561,-0.813906675607086,"ndom_permit_data",30
+138,"87-29","monitor",1443.228,1442.54077754014,0.687222459862369,"ndom_permit_data",30
+124,"Obs 4","monitor",1432.2552,1432.94189055479,-0.686690554790857,"ndom_permit_data",30
+191,"GS-5","monitor",1420.7,1420.19968774916,0.500312250838761,"nbmg_geothermal_wells",75
+100,"41-5","production",1640.7384,1640.27764941132,0.460750588676547,"ndom_permit_data",30
+121,"Obs Well 1","monitor",1439.8752,1440.31799328296,-0.442793282957609,"ndom_permit_data",30
+122,"Obs Well 2","monitor",1441.704,1442.10897988705,-0.404979887046466,"ndom_permit_data",30
+81,"PW-3","production",1441.704,1442.02911356392,-0.325113563922059,"ndom_permit_data",30
+92,"44A-32","production",1554.2,1554.48883829905,-0.288838299052031,"nbmg_geothermal_wells",50
+186,"Boyd Domestic Well","unknown",1404,1404.2882278329,-0.288227832895245,"well_log_ocr_or_text",150
+109,"MTH 12-33","monitor",1449.9,1450.16020893681,-0.260208936806976,"nbmg_geothermal_wells",50
+142,"38B-28","production",1423.416,1423.19637844399,0.219621556006132,"ndom_permit_data",30
+274,"MacKay Well (NDWR Log 14733)","domestic",1446.7,1446.48478183026,0.215218169737227,"plss_section_centroid",800
+275,"MacKay Well (NDWR Log 19146)","domestic",1446.7,1446.48478183026,0.215218169737227,"plss_section_centroid",800
+324,"Steamboat No. 4","production",1411.1,1410.89082185121,0.209178148794081,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+250,"GS-6","unknown",1474.3,1474.09335573761,0.206644262392729,"white1968_plate1_georeferenced",100
+85,"PW 3-1","production",1423,1423.1767845449,-0.176784544896691,"arcgis_satellite_overlay",50
+117,"Unidentified Well (NDWR Log 27731)","unknown",1425.3,1425.12832267059,0.171677329411295,"ndwr_well_log_crossref",200
+202,"strat 14","monitor",1606.8,1606.64113471211,0.158865287893832,"collar1990_plate3_georeferenced",50
+254,"GS-1","unknown",1410.2,1410.35736473836,-0.157364738356137,"white_geyser_society_gis_digitized",75
+167,"Unidentified Well (NDWR Log 147786)","unknown",1389.5,1389.6493276896,-0.149327689600796,"well_log_ocr_or_text",150
+252,"GS-4","unknown",1419.7,1419.84025447602,-0.140254476024211,"collar1990_plate3_georeferenced",50
+272,"SBW_0001","unknown",1400.1,1399.96553707854,0.134462921456816,NA,NA
+266,"GS-8","unknown",1402.3,1402.42110535097,-0.121105350973949,"collar1990_plate3_georeferenced",50
+118,"Unidentified Well (NDWR Log 27732)","unknown",1441.1,1441.2145657363,-0.114565736298118,"ndwr_well_log_crossref",200
+152,"Unidentified Well (NDWR Log 138979)","unknown",1416.4,1416.5131412353,-0.113141235303829,"well_log_ocr_or_text",150
+183,"Unidentified Well (NDWR Log 70925)","unknown",1414,1414.10570434692,-0.105704346917264,"well_log_plss_centroid",800
+185,"Unidentified Well (NDWR Log 74669)","unknown",1414,1414.10570434692,-0.105704346917264,"well_log_plss_centroid",800
+112,"Unidentified Well (NDWR Log 102799)","unknown",1426.9,1427.00393968391,-0.103939683910767,"ndwr_well_log_crossref",200
+304,"Industrial Injection Well No. 42-32","injection",1494.01,1493.91551271324,0.0944872867592039,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+166,"Unidentified Well (NDWR Log 147778)","unknown",1390.6,1390.5072332726,0.0927667274036139,"well_log_ocr_or_text",150
+139,"85-29","production",1438.3512,1438.43606511599,-0.0848651159942619,"ndom_permit_data",30
+276,"Woods Well (NDWR Log 9572)","unknown",1460.2,1460.27943462269,-0.0794346226932703,"collar1990_plate3_georeferenced",50
+273,"SBW_0002","unknown",1414.1,1414.17735532321,-0.0773553232124868,"collar1990_plate3_georeferenced",50
+164,"Unidentified Well (NDWR Log 146161)","unknown",1390.3,1390.22321798956,0.0767820104360908,"well_log_ocr_or_text",150
+108,"64A-32","injection",1551,1550.92438705915,0.0756129408516699,"nbmg_geothermal_wells",50
+212,"Flame","unknown",1418.9,1418.82592199839,0.0740780016101326,"collar1990_plate3_georeferenced",50
+309,"Domestic (27-031-80009)","domestic",1387.58,1387.64958544161,-0.0695854416105703,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+258,"Herz 2","unknown",1401,1401.06687121686,-0.0668712168551338,"white_geyser_society_gis_digitized",75
+87,"PW 3-3","production",1423.1,1423.16222791257,-0.0622279125705063,"arcgis_satellite_overlay",50
+168,"Unidentified Well (NDWR Log 147790)","unknown",1388.9,1388.96221692716,-0.0622169271573512,"well_log_ocr_or_text",150
+151,"Unidentified Well (NDWR Log 138974)","unknown",1390,1389.93838852759,0.0616114724134604,"well_log_ocr_or_text",150
+169,"Unidentified Well (NDWR Log 147793)","unknown",1389.1,1389.16006269389,-0.0600626938903588,"well_log_ocr_or_text",150
+253,"GS-3","unknown",1425.9,1425.84053379175,0.0594662082539799,"collar1990_plate3_georeferenced",50
+171,"Unidentified Well (NDWR Log 24140)","unknown",1389,1389.05725221861,-0.0572522186114384,"well_log_ocr_or_text",150
+177,"Unidentified Well (NDWR Log 48594)","unknown",1389,1389.05725221861,-0.0572522186114384,"well_log_ocr_or_text",150
+178,"Unidentified Well (NDWR Log 48595)","unknown",1389,1389.05725221861,-0.0572522186114384,"well_log_ocr_or_text",150
+179,"Unidentified Well (NDWR Log 48816)","unknown",1389,1389.05725221861,-0.0572522186114384,"well_log_ocr_or_text",150
+260,"W Reno","unknown",1405.5,1405.55712871743,-0.0571287174307145,"collar1990_plate3_georeferenced",50
+194,"Bianco","domestic",1392.6,1392.6547447158,-0.0547447157982788,"collar1990_plate3_georeferenced",50
+82,"PW 2-1","production",1426.7,1426.64577386141,0.0542261385933216,"arcgis_satellite_overlay",75
+156,"Unidentified Well (NDWR Log 145136)","unknown",1395,1394.94695117689,0.0530488231052004,"well_log_ocr_or_text",150
+159,"Unidentified Well (NDWR Log 146153)","unknown",1394.2,1394.25251546222,-0.0525154622205264,"well_log_ocr_or_text",150
+144,"28A-32","production",1705.9656,1705.9167161224,0.0488838775963814,"ndom_permit_data",30
+153,"Unidentified Well (NDWR Log 139071)","unknown",1417.8,1417.847655099,-0.0476550990006217,"well_log_ocr_or_text",150
+150,"Unidentified Well (NDWR Log 138973)","unknown",1390,1389.95458536566,0.0454146343372486,"well_log_ocr_or_text",150
+146,"Unidentified Well (NDWR Log 10896)","unknown",1423.3,1423.34390209931,-0.0439020993055692,"well_log_ocr_or_text",150
+181,"Unidentified Well (NDWR Log 5731)","unknown",1423.3,1423.34390209931,-0.0439020993055692,"well_log_ocr_or_text",150
+83,"PW 2-3","production",1421.7,1421.66101483566,0.0389851643387829,"arcgis_satellite_overlay",50
+174,"Unidentified Well (NDWR Log 38060)","unknown",1413.6,1413.63852585986,-0.038525859858737,"well_log_ocr_or_text",150
+257,"Herz 1","unknown",1403.3,1403.26296419596,0.0370358040358951,"white_geyser_society_gis_digitized",75
+336,"Auger Hole No. 10a","monitor",1556.56,1556.59621703734,-0.0362170373432491,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+337,"Auger Hole No. 10b","monitor",1556.56,1556.59621703734,-0.0362170373432491,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+170,"Unidentified Well (NDWR Log 21796)","unknown",1716,1716.03614185376,-0.0361418537647751,"well_log_ocr_or_text",150
+155,"Unidentified Well (NDWR Log 1406)","unknown",1387.1,1387.06613364043,0.0338663595673552,"well_log_ocr_or_text",150
+173,"Unidentified Well (NDWR Log 27930)","unknown",1387.1,1387.06613364043,0.0338663595673552,"well_log_ocr_or_text",150
+161,"Unidentified Well (NDWR Log 146158)","unknown",1389.8,1389.76646561543,0.033534384573386,"ndwr_well_log_crossref",200
+300,"Domestic (27-031-90200)","domestic",1439.63,1439.6623242227,-0.0323242226968432,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+343,"Steamboat No. 2 (27-031-90001)","production",1420.85,1420.8177637675,0.0322362325014183,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+101,"IW-6","injection",1413.3,1413.26846628015,0.0315337198453562,"arcgis_satellite_overlay",50
+344,"Steamboat No. 3","production",1388.69,1388.72068744131,-0.0306874413122387,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+331,"Auger Hole No. 5","monitor",1393.51,1393.47954224234,0.0304577576569045,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+200,"strat 9","monitor",1535,1534.9696105282,0.0303894717951607,"collar1990_plate3_georeferenced",50
+88,"PW 3-4","production",1420.3,1420.33029833206,-0.0302983320632393,"arcgis_satellite_overlay",50
+114,"Unidentified Well (NDWR Log 123802)","unknown",1466.7,1466.73022173438,-0.0302217343821667,"well_log_ocr_or_text",150
+286,"Towne Well (NDWR Log 20106)","domestic",1437.7,1437.7272877659,-0.02728776590493,"collar1990_plate3_georeferenced",50
+160,"Unidentified Well (NDWR Log 146154)","unknown",1392.3,1392.27402925874,0.0259707412581065,"well_log_ocr_or_text",150
+84,"PW 2-5","production",1417.9,1417.87779736089,0.0222026391077179,"arcgis_satellite_overlay",50
+291,"Injection Well No. 3","injection",1422.31,1422.33155348193,-0.0215534819330969,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+115,"Unidentified Well (NDWR Log 125850)","unknown",1477.9,1477.88019657765,0.0198034223496961,"ndwr_well_log_crossref",200
+140,"MTH 24-33","monitor",1479.2,1479.2183787479,-0.0183787479024886,"ndom_permit_data",30
+267,"Soccer Field Monitoring Well","monitor",1421.4,1421.41779063617,-0.0177906361702753,"nbmg_geothermal_wells",100
+259,"E Reno","unknown",1399.2,1399.18303060257,0.0169693974305574,"collar1990_plate3_georeferenced",50
+323,"Steamboat No. 2","production",1412.35,1412.33451472835,0.0154852716450478,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+329,"Auger Hole No. 3","monitor",1394.25,1394.26481180022,-0.0148118002152842,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+162,"Unidentified Well (NDWR Log 146159)","unknown",1391.3,1391.3146242833,-0.0146242833002361,"well_log_ocr_or_text",150
+303,"Well No. 64-32","injection",1481.05,1481.06441111727,-0.0144111172710382,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+327,"Auger Hole No. 1","monitor",1458.94,1458.9540254977,-0.0140254976961387,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+328,"Auger Hole No. 2","monitor",1458.94,1458.9540254977,-0.0140254976961387,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+86,"PW 3-2","production",1422.4,1422.38603282753,0.0139671724680284,"arcgis_satellite_overlay",50
+352,"Hot Water Well No. 6","domestic",1442.17,1442.15649659145,0.0135034085456027,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+180,"Unidentified Well (NDWR Log 5711)","unknown",1400.5,1400.51290054315,-0.0129005431526821,"well_log_ocr_or_text",150
+330,"Auger Hole No. 4","monitor",1393.61,1393.6221724227,-0.0121724227017239,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+290,"SBW_0003","unknown",1406.52,1406.50835842271,0.0116415772872642,"arcgis_manual_placement",5
+129,"TG-3","monitor",1417.92,1417.93118583676,-0.011185836763616,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+292,"Domestic (27-031-90045)","domestic",1408.94,1408.94999337195,-0.00999337194843974,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+326,"No. 32 Geyser Well","production",1410.58,1410.57010933392,0.00989066607780842,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+195,"strat 2","monitor",1474.4,1474.40974322318,-0.00974322318211307,"collar1990_plate3_georeferenced",50
+339,"Auger Hole No. 12","monitor",1426.31,1426.30051246686,0.00948753314105488,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+158,"Unidentified Well (NDWR Log 146152)","unknown",1393.1,1393.10910920088,-0.00910920087721934,"well_log_ocr_or_text",150
+299,"Well No. 21-33","monitor",1428.94,1428.94904366044,-0.00904366044073868,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+163,"Unidentified Well (NDWR Log 146160)","unknown",1392.7,1392.69097727,0.0090227300040624,"ndwr_well_log_crossref",200
+95,"21B-5R","production",1735.2,1735.20898518108,-0.00898518108056123,"ndom_permit_data",30
+334,"Auger Hole No. 8","monitor",1473.56,1473.55120178942,0.00879821057878871,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+338,"Auger Hole No. 11","monitor",1426.21,1426.20175761137,0.00824238863469873,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+154,"Unidentified Well (NDWR Log 139072)","unknown",1417.9,1417.89201549039,0.00798450961428898,"well_log_ocr_or_text",150
+255,"GS-2","unknown",1439.5,1439.49228279204,0.00771720795819419,"collar1990_plate3_georeferenced",50
+318,"Murray Well","production",1391.17,1391.17765214638,-0.00765214637954159,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+346,"Steamboat No. 5","production",1401.92,1401.91278852028,0.00721147972330982,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+296,"TG No. 2","monitor",1426.13,1426.1228953514,0.00710464860139837,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+312,"Harold Herz 2","production",1400.22,1400.21422235821,0.00577764178706275,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+350,"Well (1952)","production",1417.13,1417.12490155156,0.00509844843691099,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+319,"Nevada Ore Minerals Well","production",1438.36,1438.36507657705,-0.00507657705111342,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+341,"West Reno Well","production",1405.15,1405.15495722697,-0.00495722697087331,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+333,"Auger Hole No. 7","monitor",1462.18,1462.17519680003,0.00480319997382139,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+116,"Unidentified Well (NDWR Log 125851)","unknown",1478.1,1478.09523402367,0.00476597633110032,"ndwr_well_log_crossref",200
+340,"Auger Hole No. 13","monitor",1426.13,1426.13471390187,-0.00471390187294674,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+325,"South Steamboat Well","production",1404.81,1404.80542921264,0.00457078736008043,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+311,"Harold Herz 1","production",1401.82,1401.81574837915,0.00425162084684416,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+128,"TG-1","monitor",1420.73,1420.72583684867,0.00416315132815726,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+308,"Rodeo Well","production",1400.31,1400.31413589649,-0.00413589648792367,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+332,"Auger Hole No. 6","monitor",1425.62,1425.61623609075,0.00376390924679981,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+165,"Unidentified Well (NDWR Log 146162)","unknown",1388.7,1388.7036680435,-0.00366804349664562,"ndwr_well_log_crossref",200
+321,"East Reno Well","production",1399.25,1399.25325273879,-0.00325273879275301,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+187,"Unidentified Well (NDWR Log 8771)","unknown",1391.8,1391.80246454116,-0.00246454116177119,"well_log_ocr_or_text",150
+315,"Mt. Rose Well No. 1","production",1398.62,1398.62215338684,-0.00215338683824484,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+316,"Mt. Rose Well No. 2","production",1398.62,1398.62215338684,-0.00215338683824484,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+317,"Mt. Rose Well No. 3","production",1398.62,1398.62215338684,-0.00215338683824484,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+78,"HA-4","production",1440.5,1440.50166834138,-0.00166834137780825,"nbmg_geothermal_wells",500
+348,"Water Well WW-1","domestic",1446.2,1446.2015845638,-0.00158456380358984,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+349,"Water Well WW-2","domestic",1446.2,1446.2015845638,-0.00158456380358984,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+345,"Steamboat No. 4 (27-031-90003)","production",1391.17,1391.16857758031,0.00142241969388124,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+322,"Senges Well","production",1418.34,1418.33863024458,0.00136975542250184,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+347,"Steamboat No. 6","production",1388.76,1388.7587302514,0.00126974859699658,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+297,"Well No. 38-28-1","monitor",1424.99,1424.99112194825,-0.00112194824714607,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+314,"Mt. Rose Hot Springs Well","production",1384.92,1384.92111816519,-0.00111816519438435,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+110,"OW-2","monitor",1420.2,1420.20072315501,-0.000723155014384247,"arcgis_satellite_overlay",50
+157,"Unidentified Well (NDWR Log 146150)","unknown",1396.6,1396.6005085029,-0.000508502899947416,"ndwr_well_log_crossref",200
+107,"21-32","injection",1478.13,1478.13012332125,-0.000123321245155239,"ndom_permit_data",30
+310,"Test Well (27-031-80011)","monitor",1463.81,1463.80995634743,4.36525720033387e-05,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+320,"Well (1953)","production",1463.81,1463.80995634743,4.36525720033387e-05,"nbmg_geothermal_compilation_nad27_zone11_converted",75
+342,"Steamboat No. 1","production",1393.11,1393.10998488144,1.51185570302914e-05,"nbmg_geothermal_compilation_nad27_zone11_converted",75
