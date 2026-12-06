@@ -59,6 +59,19 @@ library(dplyr)
 library(readr)
 library(fs)
 
+# Resolve the Locations row a sheet row refers to. The CSV carries the location_id and name seen in the database it was prepared against, but ids are not stable
+# across rebuilds (a clean DEMO rebuild pointed 226 at nothing and 195/197/198/229/230 at unrelated rows). Use the id only when the row at that id still has the
+# expected name; otherwise look the name up (exact, then prefix of the part before " / " or " ("), and require a unique hit.
+.resolve_target_location <- function(con, id, name) {
+  base_name <- trimws(sub(" / .*$", "", name)); base_name <- trimws(sub(" \\(.*$", "", base_name))
+  if (!is.na(id)) { r <- dbGetQuery(con, "SELECT location_id, name FROM Locations WHERE location_id = ?", params = list(id))
+    if (nrow(r) == 1 && (identical(r$name, name) || startsWith(r$name, base_name))) return(r$location_id) }
+  r <- dbGetQuery(con, "SELECT location_id FROM Locations WHERE name = ?", params = list(name)); if (nrow(r) == 1) return(r$location_id)
+  r <- dbGetQuery(con, "SELECT location_id FROM Locations WHERE name = ? OR name LIKE ?", params = list(base_name, paste0(base_name, " (%")))
+  if (nrow(r) == 1) return(r$location_id)
+  NA_integer_
+}
+
 ingest_white_geyser_features <- function(
     con,
     csv_path = "data/raw/arcgis/excel ingest/white_geyser_features_clean.csv",
@@ -101,9 +114,10 @@ ingest_white_geyser_features <- function(
     )
 
     if (r$match_action == "discrepancy_flag_only") {
+      tid <- .resolve_target_location(con, r$match_location_id, r$match_location_name)
       existing <- dbGetQuery(con,
         "SELECT location_id, name, latitude, longitude FROM Locations WHERE location_id = ?",
-        params = list(r$match_location_id))
+        params = list(tid))
       dist_m <- NA_real_
       if (nrow(existing) > 0 && !is.na(existing$latitude[1]) && !is.na(r$latitude)) {
         dlat <- (r$latitude - existing$latitude[1]) * 111320
@@ -112,7 +126,7 @@ ingest_white_geyser_features <- function(
       }
       discrepancies[[length(discrepancies) + 1]] <- data.frame(
         sheet_feature_name = r$location_name,
-        existing_location_id = r$match_location_id,
+        existing_location_id = tid,
         existing_location_name = r$match_location_name,
         existing_lat = if (nrow(existing) > 0) existing$latitude[1] else NA_real_,
         existing_lon = if (nrow(existing) > 0) existing$longitude[1] else NA_real_,
@@ -126,12 +140,13 @@ ingest_white_geyser_features <- function(
     }
 
     if (r$match_action == "fill_existing") {
+      tid <- .resolve_target_location(con, r$match_location_id, r$match_location_name)
       existing <- dbGetQuery(con,
         "SELECT location_id, latitude, notes FROM Locations WHERE location_id = ?",
-        params = list(r$match_location_id))
+        params = list(tid))
       if (nrow(existing) == 0) {
         warning("[white geyser features] fill_existing target location_id ",
-                r$match_location_id, " not found -- skipping '", r$location_name, "'.")
+                r$match_location_id, " (", r$match_location_name, ") not found by id or name -- skipping '", r$location_name, "'.")
         next
       }
       loc_id <- existing$location_id[1]

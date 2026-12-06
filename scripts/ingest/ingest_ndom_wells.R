@@ -339,10 +339,46 @@ ingest_ndom_wells <- function(
   message("  -> Filled: ", n_coords_filled, " coordinate(s), ", n_elev_filled, " elevation(s), ",
           n_depth_filled, " total_depth(s), ", n_role_filled, " well_role(s), ", n_ids_filled, " identifier set(s).")
 
+  screen_ndom_permit_elevations(con)
+
   invisible(list(
     n_new_rows = nrow(new_rows), n_matched_exact = n_matched_exact, n_matched_alias = n_matched_alias,
     n_provisional = n_provisional, n_coords_filled = n_coords_filled, n_elev_filled = n_elev_filled,
     n_depth_filled = n_depth_filled, n_role_filled = n_role_filled, n_ids_filled = n_ids_filled,
     discrepancies = if (length(discrepancies) > 0) bind_rows(discrepancies) else NULL
   ))
+}
+
+# ---- Permit elevations that disagree with the terrain model ------------------------------------------------------
+# NDOM's permit table gives each well's ground elevation rounded to 5 or 10 ft, evidently a pre-construction estimate. For 10 wells (eight in Section 28,
+# plus 83B-6 and 13-5) it is 47 to 1,656 ft away from the 3DEP DEM at the permit coordinates, on ground with slopes of 1 to 7 percent, where a coordinate error
+# of more than about 150 m would be needed to explain it; NBMG's own copy of the permit data repeats the same values, so this is not an ingest error. Rule: when
+# the permit elevation differs from the DEM by more than max_diff_ft on ground whose slope is at most max_slope, the permit value is not used (Wells.elevation_m is
+# cleared if it still holds that value) and refresh_dem_elevations() later fills the DEM elevation. The permit value stays in NDOM_Well_Records and in Wells.notes.
+# Steeper ground (PW-2, 44-32, ST13-5, 83C(82)-6) is left alone: a coordinate error can explain those differences. Idempotent.
+screen_ndom_permit_elevations <- function(con, max_diff_ft = 40, max_slope = 0.08, out_csv = "data/derived/ndom_permit_elevation_screen.csv") {
+  if (!exists("dem_z")) source("scripts/leapfrog/dem_helpers.R")
+  nd <- dbGetQuery(con, "SELECT r.permit, r.well_name_raw, r.elevation_ft, r.utm_easting AS e, r.utm_northing AS n, r.matched_well_id AS well_id, w.elevation_m, w.notes
+                         FROM NDOM_Well_Records r JOIN Wells w ON w.well_id = r.matched_well_id WHERE r.elevation_ft IS NOT NULL AND r.utm_easting IS NOT NULL")
+  if (!nrow(nd)) return(invisible(NULL))
+  nd$dem_ft <- dem_z(nd$e, nd$n) / 0.3048
+  if (all(is.na(nd$dem_ft))) { message("  (no DEM available; permit elevations not screened)"); return(invisible(NULL)) }
+  zs <- function(dx, dy) dem_z(nd$e + dx, nd$n + dy)
+  nd$slope <- round(sqrt(((zs(30, 0) - zs(-30, 0)) / 60)^2 + ((zs(0, 30) - zs(0, -30)) / 60)^2), 3)
+  nd$diff_ft <- round(nd$elevation_ft - nd$dem_ft)
+  nd$not_used <- !is.na(nd$diff_ft) & abs(nd$diff_ft) > max_diff_ft & !is.na(nd$slope) & nd$slope <= max_slope
+  n_clear <- 0L
+  for (i in which(nd$not_used)) {
+    note <- sprintf("[NDOM permit %s lists elevation %s ft; not used because it is %s ft %s the 3DEP DEM at the stored position on ground with slope %.3f (a coordinate error cannot explain it); DEM elevation used instead]",
+                    nd$permit[i], nd$elevation_ft[i], abs(nd$diff_ft[i]), ifelse(nd$diff_ft[i] < 0, "below", "above"), nd$slope[i])
+    if (!is.na(nd$elevation_m[i]) && abs(nd$elevation_m[i] - nd$elevation_ft[i] * 0.3048) < 0.02) {
+      dbExecute(con, "UPDATE Wells SET elevation_m = NULL WHERE well_id = ?", params = list(nd$well_id[i])); n_clear <- n_clear + 1L }
+    if (!grepl("NDOM permit", ifelse(is.na(nd$notes[i]), "", nd$notes[i]), fixed = TRUE) || !grepl("not used because", ifelse(is.na(nd$notes[i]), "", nd$notes[i]), fixed = TRUE))
+      dbExecute(con, "UPDATE Wells SET notes = TRIM(COALESCE(notes,'') || ' ' || ?) WHERE well_id = ?", params = list(note, nd$well_id[i]))
+  }
+  dir.create(dirname(out_csv), showWarnings = FALSE, recursive = TRUE)
+  write.csv(nd[order(nd$diff_ft), c("permit", "well_name_raw", "elevation_ft", "dem_ft", "diff_ft", "slope", "not_used")], out_csv, row.names = FALSE)
+  if (n_clear > 0) refresh_dem_elevations(con)   # fill the cleared elevations from the DEM right away so a run without the Leapfrog step is not left with gaps
+  message("  -> NDOM permit elevations screened against the DEM: ", sum(nd$not_used), " not used (", n_clear, " cleared in Wells; the DEM refill follows), ", sum(!nd$not_used & !is.na(nd$diff_ft) & abs(nd$diff_ft) > max_diff_ft), " left alone on steep ground.")
+  invisible(nd)
 }

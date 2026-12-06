@@ -734,6 +734,24 @@ run_step(RUN_INGEST$digitized_features, "DIGITIZED FISSURES AND POLYGONS (ARCGIS
   ingest_digitized_features(con)
 })
 
+run_step(RUN_INGEST$ndom_wells, "NDOM WELL-PERMIT DATA", {
+  # Moved ahead of the NBMG compilation on 2026-12-05: a clean rebuild loaded NBMG's coarse coordinates (stated 75 m, some kilometres off) first, and fill-only ingestion then
+  # never let the more precise NDOM permit coordinates replace them; the operational database had been built in the other order.
+  # Ingests NDOM (Nevada Division of Minerals) permitted-well data for
+  # Ormat's Steamboat wells (data/raw/ndom/Ormat Steamboat Wells.xlsx,
+  # supplied by Keith Hayes/NDOM 2026-09) -- the official state permit
+  # record used to cross-validate existing NBMG/ArcGIS-sourced well
+  # coordinates and fill gaps for wells never previously matched to any
+  # coordinate. Never overwrites an existing Wells field; coordinate
+  # conflicts > 100 m are logged to
+  # data/derived/ndom_coordinate_discrepancies.csv for manual review
+  # rather than applied automatically. See
+  # scripts/ingest/ingest_ndom_wells.R and
+  # database/schema/09_ndom_wells_schema.R (also contains a one-time
+  source("scripts/ingest/ingest_ndom_wells.R")
+  ingest_ndom_wells(con)
+})
+
 run_step(RUN_INGEST$nbmg_compilation, "NBMG PERMIT COMPILATION (STEAMBOAT WELLS)", {
   # Staging of every Steamboat-area permit row; real wells added fill-only; permit-only rows stay staged.
   source("scripts/ingest/ingest_nbmg_compilation.R")
@@ -839,20 +857,10 @@ run_step(RUN_INGEST$ndwr_sec27, "NDWR WELL LOGS, T18N R20E SECTION 27 (INDEX ONL
   ingest_ndwr_sec27_index(con)
 })
 
-run_step(RUN_INGEST$ndom_wells, "NDOM WELL-PERMIT DATA", {
-  # Ingests NDOM (Nevada Division of Minerals) permitted-well data for
-  # Ormat's Steamboat wells (data/raw/ndom/Ormat Steamboat Wells.xlsx,
-  # supplied by Keith Hayes/NDOM 2026-09) -- the official state permit
-  # record used to cross-validate existing NBMG/ArcGIS-sourced well
-  # coordinates and fill gaps for wells never previously matched to any
-  # coordinate. Never overwrites an existing Wells field; coordinate
-  # conflicts > 100 m are logged to
-  # data/derived/ndom_coordinate_discrepancies.csv for manual review
-  # rather than applied automatically. See
-  # scripts/ingest/ingest_ndom_wells.R and
-  # database/schema/09_ndom_wells_schema.R (also contains a one-time
-  source("scripts/ingest/ingest_ndom_wells.R")
-  ingest_ndom_wells(con)
+run_step(RUN_INGEST$ndom_wells, "WELL COORDINATE CORRECTIONS", {
+  # Reviewed corrections to Wells coordinates (data/raw/wells/well_coordinate_corrections.csv), re-applied after every rebuild; guarded by the recorded old coordinate.
+  source("scripts/ingest/apply_well_coordinate_corrections.R")
+  apply_well_coordinate_corrections(con)
 })
 
 run_step(RUN_INGEST$injection_operating_history, "NDEP UIC INJECTION PRESSURE/RATE HISTORY", {
@@ -1009,6 +1017,13 @@ run_step(RUN_INGEST$white_gs_logs, "WHITE (1964) GS HOLE CORRECTIONS (STATED DEP
   # Must follow the Skalbeck ingest: it attaches its own GS-5/6/7 values and GS-6 interval by well name, which these stated values replace
   source("scripts/ingest/apply_white_gs_hole_corrections.R")
   apply_white_gs_hole_corrections(con)
+})
+
+run_step(RUN_INGEST$white_geyser_features, "WHITE/GEYSER FEATURES (SECOND PASS)", {
+  # The first pass runs before Skalbeck (2001), the Collar tables and the well-log ingest create some of the Locations it is meant to fill (GS-1, Herz 1/2, ...). In a clean
+  # rebuild those rows do not exist yet at the first pass, so their sheet coordinates and chemistry would be skipped. The ingest is idempotent, so running it again here fills them.
+  source("scripts/ingest/ingest_white_geyser_features.R")
+  ingest_white_geyser_features(con)
 })
 
 # ============================================================

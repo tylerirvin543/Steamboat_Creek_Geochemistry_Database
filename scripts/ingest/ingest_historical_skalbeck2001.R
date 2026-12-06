@@ -287,6 +287,17 @@ fetch_skalbeck2001_point_elevations <- function(con, max_points = Inf) {
   }
   if (nrow(pts) > max_points) pts <- pts[seq_len(max_points), ]
 
+  # 2026-12-05: use the local 3DEP DEM first (data/raw/dem; the same USGS source as the web service, no network) and only
+  # query the web service for points the DEM does not cover. A clean rebuild had stalled for more than 7 minutes here on
+  # 241 serial web requests (up to 72 s each when the service is slow).
+  if (!exists("dem_z")) source("scripts/leapfrog/dem_helpers.R")
+  xy_ <- latlon_to_utm(pts$latitude, pts$longitude); zl <- dem_z(xy_[, 1], xy_[, 2])
+  for (i in which(!is.na(zl)))
+    dbExecute(con, "UPDATE Geophysical_Depth_Model_Points SET surface_elevation_m = ?, elevation_source = 'USGS 3DEP 1 m DEM (local tile mosaic, data/raw/dem)' WHERE point_id = ?", params = list(zl[i], pts$point_id[i]))
+  message("  -> ", sum(!is.na(zl)), " point(s) filled from the local DEM; ", sum(is.na(zl)), " left for the web service.")
+  pts <- pts[is.na(zl), , drop = FALSE]
+  if (nrow(pts) == 0) return(invisible(list(fetched = sum(!is.na(zl)), failed = 0L)))
+
   .fetch_one <- function(lat, lon, tries = 3) {
     for (attempt in seq_len(tries)) {
       url <- sprintf("https://epqs.nationalmap.gov/v1/json?x=%f&y=%f&units=Meters&wkid=4326", lon, lat)
@@ -309,6 +320,7 @@ fetch_skalbeck2001_point_elevations <- function(con, max_points = Inf) {
       n_fetched <- n_fetched + 1L
     } else {
       n_failed <- n_failed + 1L
+      if (n_failed >= 5 && n_fetched == 0L) { message("  -> web service not responding after 5 failed points; stopping (retry on a future run)."); break }
     }
   }
   message("  -> Fetched ", n_fetched, " real elevation(s); ", n_failed, " failed (left NULL, retry on a future run).")

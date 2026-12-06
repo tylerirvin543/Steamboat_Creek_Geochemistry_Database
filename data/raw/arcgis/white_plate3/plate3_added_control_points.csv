@@ -1,0 +1,4 @@
+"id","col","row","lon","lat","uncertainty_m","use","source","note"
+"GS-1 symbol",235.8,957.5,-119.7429649,39.3788599,75,"yes","Locations/Wells GS-1 (White and Geyser Society GIS sheet)","Plate symbol read on a 4x zoomed crop (pixel edge convention); the delivered georeference puts the plate 24-32 m south of the database GS-1 (White and Geyser Society digitization, 75 m stated uncertainty); the user's own GCP 7 nearby needs the same shift"
+"spring 44e symbol (check)",253.5,117,-119.739625,39.383389,10,"validation","Locations SBO_00015 (field photo GPS), registered as spring 44e within 10 m","North end of plate 3, independent modern GPS; used only to check the delivered georeference"
+"spring 50n symbol (check)",355,312,-119.739508,39.381997,10,"validation","Locations SBO_00011 (field photo GPS), registered as spring 50n within 10 m","East side of plate 3 (row 312); independent modern GPS; used only to check the delivered georeference"
