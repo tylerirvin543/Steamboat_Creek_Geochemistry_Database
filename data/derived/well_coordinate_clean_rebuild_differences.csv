@@ -1,0 +1,22 @@
+"well_name","dist_m","src_op","unc_op","rank_op","dem_gap_op","src_demo","unc_demo","rank_demo","dem_gap_demo","winner_by_precedence","lat_op","lon_op","lat_demo","lon_demo"
+"GS-2",2225,"collar1990_plate3_georeferenced",50,3,0,"nbmg_geothermal_compilation_nad27_zone11_converted",75,5,-0.1,"operational",39.3948084,-119.7524988,39.3806744251073,-119.734167430571
+"Curti Domestic Well",1168,"ndwr_welllogquery",50,4,-8.5,"collar1990_plate3_georeferenced",50,3,-3.7,"demo(rebuild)",39.394361,-119.7396,39.4047328,-119.7417847
+"83C-6ST1",1002,"parent_pad_83A-6_83B-6R",150,6,0,"ndom_permit_data",30,2,204.4,"demo(rebuild)",39.37132,-119.7726,39.3719562180283,-119.760974521138
+"Peigh",731,"white_geyser_society_gis_digitized",75,3,29.4,"collar1990_plate3_georeferenced",50,3,-0.9,"tie: review",39.4035095,-119.7582129,39.4025238,-119.7666237
+"34-32",572,"ndom_permit_data",30,2,-1.9,"nbmg_geothermal_wells",100,5,3.6,"operational",39.3832301343289,-119.765354349134,39.38046,-119.75974
+"GS-8",332,"collar1990_plate3_georeferenced",50,3,0,"nbmg_geothermal_compilation_nad27_zone11_converted",75,5,-0.4,"operational",39.3877915,-119.7420769,39.3884147822437,-119.73830088147
+"Unidentified Well (NDWR Log 27732)",327,"ndwr_well_log_crossref",200,4,-0.1,"well_log_ocr_or_text",150,6,0,"operational",39.394361,-119.75381,39.394361,-119.75
+"Unidentified Well (NDWR Log 125850)",262,"ndwr_well_log_crossref",200,4,0,"well_log_ocr_or_text",150,6,-0.1,"operational",39.389515,-119.766953,39.389515,-119.77
+"Herz Domestic Well",239,"ndwr_welllogquery",50,4,-1.2,"collar1990_plate3_georeferenced",50,3,1.2,"demo(rebuild)",39.405472,-119.753255,39.4070795,-119.75511
+"Unidentified Well (NDWR Log 125851)",213,"ndwr_well_log_crossref",200,4,0,"well_log_ocr_or_text",150,6,0,"operational",39.388225,-119.767523,39.388225,-119.77
+"21-32",211,"ndom_permit_data",30,2,0,"nbmg_geothermal_wells",50,5,0,"operational",39.3882146267067,-119.767513234198,39.3899274,-119.7685792
+"41-5",166,"ndom_permit_data",30,2,0.5,"nbmg_geothermal_wells",50,5,-48.6,"operational",39.3739789938087,-119.763805146777,39.37526,-119.7648
+"SBW_0003",61,"arcgis_manual_placement",5,1,0,"assumed_adjacent_to_SBF_0001",100,6,0.1,"operational",39.3821774,-119.7405004,39.382406,-119.739853
+"GS-4",49,"collar1990_plate3_georeferenced",50,3,-0.1,"nbmg_geothermal_compilation_nad27_zone11_converted",75,5,0.2,"operational",39.387747,-119.7430943,39.3881622038799,-119.743283124242
+"Herz 2",45,"white_geyser_society_gis_digitized",75,3,-0.1,"collar1990_plate3_georeferenced",50,3,0,"tie: review",39.4026652,-119.7501799,39.4030252,-119.7504112
+"GS-3",45,"collar1990_plate3_georeferenced",50,3,0,"nbmg_geothermal_compilation_nad27_zone11_converted",75,5,0,"operational",39.3876051,-119.7441645,39.3880053001778,-119.744205740404
+"Curti Barn Well (geothermal)",42,"nbmg_geothermal_wells",75,5,-3.8,"collar1990_plate3_georeferenced",50,3,-3.3,"demo(rebuild)",39.40524,-119.74316,39.4051614,-119.7426878
+"Herz 1",36,"white_geyser_society_gis_digitized",75,3,0,"collar1990_plate3_georeferenced",50,3,0,"tie: review",39.4026054,-119.7506907,39.4029198,-119.7507922
+"GS-7",22,"collar1990_plate3_georeferenced",50,3,-5.9,"nbmg_geothermal_compilation_nad27_zone11_converted",75,5,0,"operational",39.38118,-119.7608939,39.3811296653961,-119.760652368493
+"Cox I-1",8,"nbmg_geothermal_wells",75,5,-29.1,"nbmg_geothermal_compilation_nad27_zone11_converted",75,5,0.1,"tie: review",39.3819067,-119.7649188,39.3818391072894,-119.764917437548
+"GS-5",8,"nbmg_geothermal_wells",75,5,0.6,"nbmg_geothermal_compilation_nad27_zone11_converted",75,5,0.5,"tie: review",39.3892621,-119.7434411,39.3891945169242,-119.743439673561
